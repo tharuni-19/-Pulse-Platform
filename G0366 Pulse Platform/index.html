@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0366: Pulse Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="badge">G0366</span>
+        <h1>PULSE PLATFORM</h1>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="label">LEVEL</span>
+          <span class="value" id="hud-level">1 / 10</span>
+        </div>
+        <div class="stat-pill">
+          <span class="label">TIME</span>
+          <span class="value" id="hud-timer">∞</span>
+        </div>
+        <div class="stat-pill">
+          <span class="label">SCORE</span>
+          <span class="value" id="hud-score">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="label">COMBO</span>
+          <span class="value accent" id="hud-combo">x1</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-levels" class="btn btn-secondary" title="Select Level (L)">Levels</button>
+        <button id="btn-mute" class="btn btn-secondary" title="Toggle Audio (M)">🔊 Audio</button>
+        <button id="btn-restart" class="btn btn-primary" title="Restart Level (R)">↻ Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrapper">
+      <div class="level-banner">
+        <div class="level-title-wrap">
+          <span id="hud-level-name" class="level-name">Level 1: First Pulse</span>
+          <span id="hud-level-hint" class="level-hint">Platforms appear only on their numbered beats. No timer!</span>
+        </div>
+        <div class="beat-hud">
+          <span class="bpm-tag" id="hud-bpm">85 BPM</span>
+          <div class="beat-dots" id="beat-dots">
+            <div class="beat-dot" data-beat="1">1</div>
+            <div class="beat-dot" data-beat="2">2</div>
+            <div class="beat-dot" data-beat="3">3</div>
+            <div class="beat-dot" data-beat="4">4</div>
+          </div>
+          <div class="beat-bar-track">
+            <div class="beat-bar-fill" id="beat-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="game-canvas" width="960" height="540"></canvas>
+
+        <!-- Start / Win / Lose Overlay -->
+        <div id="overlay" class="overlay hidden">
+          <div class="overlay-card">
+            <div class="overlay-tag" id="overlay-tag">READY</div>
+            <h2 id="overlay-title">Level 1</h2>
+            <p id="overlay-desc">Platforms appear only on specific beats.</p>
+            <div class="overlay-metrics" id="overlay-metrics"></div>
+            <div class="overlay-buttons">
+              <button id="overlay-primary-btn" class="btn btn-primary btn-lg">Continue</button>
+              <button id="overlay-secondary-btn" class="btn btn-secondary btn-lg hidden">Retry</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level Select Modal -->
+        <div id="level-modal" class="overlay hidden">
+          <div class="overlay-card modal-wide">
+            <div class="overlay-tag">STAGE SELECT</div>
+            <h2>10 Rhythm Courses</h2>
+            <div id="level-grid" class="level-grid"></div>
+            <div class="overlay-buttons">
+              <button id="btn-close-levels" class="btn btn-secondary">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="controls-bar">
+      <span><kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd> Move</span>
+      <span><kbd>W</kbd> / <kbd>↑</kbd> / <kbd>Space</kbd> Jump (On-beat = Bonus!)</span>
+      <span><kbd>R</kbd> Restart</span>
+      <span><kbd>M</kbd> Mute</span>
+      <span><kbd>L</kbd> Levels</span>
+    </footer>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
